@@ -592,7 +592,13 @@
                 min-height: 42px;
             }
         }
-    </style>
+        .co-inline-options { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; padding:.35rem 0; }
+        .co-inline-options label { display:inline-flex; align-items:center; gap:.35rem; font-size:.9rem; }
+        .co-matrix-wrap { overflow-x:auto; margin-bottom:1rem; }
+        .co-matrix { width:100%; border-collapse:collapse; }
+        .co-matrix th, .co-matrix td { border:1px solid #ccc; padding:.45rem; text-align:left; }
+        .co-matrix th { background:#f1f3f5; font-weight:600; }
+        .co-matrix input { width:80px; }    </style>
 
 </asp:Content>
 
@@ -666,7 +672,8 @@
                     <asp:DropDownList
                         ID="ddlShop"
                         runat="server"
-                        CssClass="form-select form-select-sm">
+                        CssClass="co-inline-options"
+                        RepeatDirection="Horizontal">
                     </asp:DropDownList>
 
                     <asp:RequiredFieldValidator
@@ -838,7 +845,8 @@
                     </thead>
 
                     <tbody id="coSumBody">
-                    </tbody>
+                        
+</tbody>
 
                 </table>
 
@@ -888,20 +896,10 @@
 
                 <h5>Payment Method</h5>
 
-                <label class="co-pay-opt">
-                    <input type="radio"
-                           name="coPaymentMethod"
-                           value="Cash"
-                           checked="checked" />
-                    cash
-                </label>
-
-                <label class="co-pay-opt">
-                    <input type="radio"
-                           name="coPaymentMethod"
-                           value="UPI" />
-                    UPI
-                </label>
+                <asp:Literal
+                    ID="litPaymentMethods"
+                    runat="server">
+                </asp:Literal>
 
             </div>
 
