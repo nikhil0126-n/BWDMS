@@ -230,6 +230,7 @@
     </Compile>
     <Compile Include="Admin\AddDealerStock.aspx.cs">
       <DependentUpon>AddDealerStock.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="Admin\AddVariant.aspx.cs">
       <DependentUpon>AddVariant.aspx</DependentUpon>
