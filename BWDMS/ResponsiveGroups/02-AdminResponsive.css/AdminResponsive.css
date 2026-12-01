@@ -18,6 +18,17 @@
     }
 
 
+    /* Dashboard.css sets .table-responsive { overflow: hidden }, which
+       clips wide GridViews. Restore horizontal scrolling so the right
+       columns (status / actions / dates) remain reachable on phones. */
+
+    .main-content .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+
     /* Button groups and filter rows wrap onto new lines. */
 
     .main-content .d-flex.gap-1,
@@ -174,7 +185,34 @@
 
 @media (min-width: 768px) and (max-width: 991.98px) {
 
+    .main-content .table-responsive {
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+    }
+
+
     .main-content .table-responsive > .table {
         min-width: 600px;
+    }
+
+
+    /* The 320px search field plus the right-hand actions no longer fit
+       beside a 250px sidebar on a tablet, so let the bar wrap. */
+
+    .main-content .admin-topbar {
+        flex-wrap: wrap;
+    }
+
+
+    .main-content .admin-topbar-right {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+
+    .main-content .admin-topbar-search input {
+        width: 100%;
+        max-width: 320px;
     }
 }
