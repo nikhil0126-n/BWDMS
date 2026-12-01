@@ -123,6 +123,33 @@ namespace BWDMS.Salesman
         protected global::System.Web.UI.WebControls.Label lblMessage;
 
         /// <summary>
+        /// litPaymentMethods control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Literal litPaymentMethods;
+
+        /// <summary>
+        /// rptMatrix control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Repeater rptMatrix;
+
+        /// <summary>
+        /// btnAddAll control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Button btnAddAll;
+
+        /// <summary>
         /// ddlVariant control.
         /// </summary>
         /// <remarks>
@@ -283,14 +310,5 @@ namespace BWDMS.Salesman
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
-
-        protected global::System.Web.UI.WebControls.Repeater rptMatrix;
-
-        /// <summary>
-        /// litPaymentMethods control.
-        /// </summary>
-        protected global::System.Web.UI.WebControls.Literal litPaymentMethods;
-        protected global::System.Web.UI.WebControls.Button btnAddAll;
-
     }
 }
