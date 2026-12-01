@@ -13,6 +13,12 @@ namespace BWDMS.Admin
     // optional and a blank password keeps the current hash.
     // ================================================================
 
+    /// <summary>
+
+    /// Code-behind for the AddDealer screen (Admin area).
+
+    /// </summary>
+
     public partial class AddDealer : System.Web.UI.Page
     {
         // 0 = add mode, > 0 = edit mode.
