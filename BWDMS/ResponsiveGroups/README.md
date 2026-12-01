@@ -109,3 +109,132 @@ Open pages at about 375px wide:
 - Sidebar opens from the hamburger and closes via the backdrop / Esc.
 
 Desktop layout is unchanged.
+
+
+## Documentation pass — commits 23 to 81 (59 commits)
+
+These add a class-level XML summary to one C# file each. No behaviour changes.
+
+| Commit | File in project | Commit message |
+| --- | --- | --- |
+| 23 | `Account\ChangePassword.aspx.cs` | `docs(account): document ChangePassword class responsibility` |
+| 24 | `Account\CreateAdmin.aspx.cs` | `docs(account): document CreateAdmin class responsibility` |
+| 25 | `Account\ForgotPassword.aspx.cs` | `docs(account): document ForgotPassword class responsibility` |
+| 26 | `Account\Login.aspx.cs` | `docs(account): document Login class responsibility` |
+| 27 | `Admin\AddCategory.aspx.cs` | `docs(admin): document AddCategory class responsibility` |
+| 28 | `Admin\AddDealer.aspx.cs` | `docs(admin): document AddDealer class responsibility` |
+| 29 | `Admin\AddProduct.aspx.cs` | `docs(admin): document AddProduct class responsibility` |
+| 30 | `Admin\AddUser.aspx.cs` | `docs(admin): document AddUser class responsibility` |
+| 31 | `Admin\Categories.aspx.cs` | `docs(admin): document Categories class responsibility` |
+| 32 | `Admin\Dashboard.aspx.cs` | `docs(admin): document Dashboard class responsibility` |
+| 33 | `Admin\DealerDetails.aspx.cs` | `docs(admin): document DealerDetails class responsibility` |
+| 34 | `Admin\Dealers.aspx.cs` | `docs(admin): document Dealers class responsibility` |
+| 35 | `Admin\Orders.aspx.cs` | `docs(admin): document Orders class responsibility` |
+| 36 | `Admin\Products.aspx.cs` | `docs(admin): document Products class responsibility` |
+| 37 | `Admin\ProductVariants.aspx.cs` | `docs(admin): document ProductVariants class responsibility` |
+| 38 | `Admin\Reports.aspx.cs` | `docs(admin): document Reports class responsibility` |
+| 39 | `Admin\Users.aspx.cs` | `docs(admin): document Users class responsibility` |
+| 40 | `Data\AppAuth.cs` | `docs(data): document AppAuth class responsibility` |
+| 41 | `Data\DatabaseHelper.cs` | `docs(data): document DatabaseHelper class responsibility` |
+| 42 | `Data\InventoryPdfParser.cs` | `docs(data): document InventoryPdfRow class responsibility` |
+| 43 | `Data\PasswordHelper.cs` | `docs(data): document PasswordHelper class responsibility` |
+| 44 | `Data\RouteScheduleSync.cs` | `docs(data): document RouteScheduleSync class responsibility` |
+| 45 | `Dealer\AddCompanyReceipt.aspx.cs` | `docs(dealer): document AddCompanyReceipt class responsibility` |
+| 46 | `Dealer\AddDispatch.aspx.cs` | `docs(dealer): document AddDispatch class responsibility` |
+| 47 | `Dealer\AddInventory.aspx.cs` | `docs(dealer): document AddInventory class responsibility` |
+| 48 | `Dealer\AddOrder.aspx.cs` | `docs(dealer): document AddOrder class responsibility` |
+| 49 | `Dealer\AddReconciliation.aspx.cs` | `docs(dealer): document AddReconciliation class responsibility` |
+| 50 | `Dealer\AddReturn.aspx.cs` | `docs(dealer): document AddReturn class responsibility` |
+| 51 | `Dealer\AddRoute.aspx.cs` | `docs(dealer): document AddRoute class responsibility` |
+| 52 | `Dealer\AddSalesman.aspx.cs` | `docs(dealer): document AddSalesman class responsibility` |
+| 53 | `Dealer\AddShop.aspx.cs` | `docs(dealer): document AddShop class responsibility` |
+| 54 | `Dealer\AddVehicle.aspx.cs` | `docs(dealer): document AddVehicle class responsibility` |
+| 55 | `Dealer\AddVillage.aspx.cs` | `docs(dealer): document AddVillage class responsibility` |
+| 56 | `Dealer\AddWeeklyRoutePlan.aspx.cs` | `docs(dealer): document AddWeeklyRoutePlan class responsibility` |
+| 57 | `Dealer\CompanyReceipts.aspx.cs` | `docs(dealer): document CompanyReceipts class responsibility` |
+| 58 | `Dealer\DailyClosing.aspx.cs` | `docs(dealer): document DailyClosing class responsibility` |
+| 59 | `Dealer\DispatchDetails.aspx.cs` | `docs(dealer): document DispatchDetails class responsibility` |
+| 60 | `Dealer\Dispatches.aspx.cs` | `docs(dealer): document Dispatches class responsibility` |
+| 61 | `Dealer\Inventory.aspx.cs` | `docs(dealer): document Inventory class responsibility` |
+| 62 | `Dealer\OrderDetails.aspx.cs` | `docs(dealer): document OrderDetails class responsibility` |
+| 63 | `Dealer\Orders.aspx.cs` | `docs(dealer): document Orders class responsibility` |
+| 64 | `Dealer\Reconciliations.aspx.cs` | `docs(dealer): document Reconciliations class responsibility` |
+| 65 | `Dealer\Reports.aspx.cs` | `docs(dealer): document Reports class responsibility` |
+| 66 | `Dealer\Returns.aspx.cs` | `docs(dealer): document Returns class responsibility` |
+| 67 | `Dealer\RouteDetails.aspx.cs` | `docs(dealer): document RouteDetails class responsibility` |
+| 68 | `Dealer\RouteHistory.aspx.cs` | `docs(dealer): document RouteHistory class responsibility` |
+| 69 | `Dealer\Routes.aspx.cs` | `docs(dealer): document Routes class responsibility` |
+| 70 | `Dealer\RouteVillageAssignment.aspx.cs` | `docs(dealer): document RouteVillageAssignment class responsibility` |
+| 71 | `Dealer\SalesmanDetails.aspx.cs` | `docs(dealer): document SalesmanDetails class responsibility` |
+| 72 | `Dealer\Salesmen.aspx.cs` | `docs(dealer): document Salesmen class responsibility` |
+| 73 | `Dealer\ShopDetails.aspx.cs` | `docs(dealer): document ShopDetails class responsibility` |
+| 74 | `Dealer\ShopOrders.aspx.cs` | `docs(dealer): document ShopOrders class responsibility` |
+| 75 | `Dealer\StockTransactions.aspx.cs` | `docs(dealer): document StockTransactions class responsibility` |
+| 76 | `Dealer\VehicleDetails.aspx.cs` | `docs(dealer): document VehicleDetails class responsibility` |
+| 77 | `Dealer\VehicleLoading.aspx.cs` | `docs(dealer): document VehicleLoading class responsibility` |
+| 78 | `Dealer\Vehicles.aspx.cs` | `docs(dealer): document Vehicles class responsibility` |
+| 79 | `Dealer\VehicleStock.aspx.cs` | `docs(dealer): document VehicleStock class responsibility` |
+| 80 | `Dealer\Villages.aspx.cs` | `docs(dealer): document Villages class responsibility` |
+| 81 | `Dealer\WeeklyRoutePlans.aspx.cs` | `docs(dealer): document WeeklyRoutePlans class responsibility` |
+
+`ash
+git add Account\ChangePassword.aspx.cs && git commit -m "docs(account): document ChangePassword class responsibility"
+git add Account\CreateAdmin.aspx.cs && git commit -m "docs(account): document CreateAdmin class responsibility"
+git add Account\ForgotPassword.aspx.cs && git commit -m "docs(account): document ForgotPassword class responsibility"
+git add Account\Login.aspx.cs && git commit -m "docs(account): document Login class responsibility"
+git add Admin\AddCategory.aspx.cs && git commit -m "docs(admin): document AddCategory class responsibility"
+git add Admin\AddDealer.aspx.cs && git commit -m "docs(admin): document AddDealer class responsibility"
+git add Admin\AddProduct.aspx.cs && git commit -m "docs(admin): document AddProduct class responsibility"
+git add Admin\AddUser.aspx.cs && git commit -m "docs(admin): document AddUser class responsibility"
+git add Admin\Categories.aspx.cs && git commit -m "docs(admin): document Categories class responsibility"
+git add Admin\Dashboard.aspx.cs && git commit -m "docs(admin): document Dashboard class responsibility"
+git add Admin\DealerDetails.aspx.cs && git commit -m "docs(admin): document DealerDetails class responsibility"
+git add Admin\Dealers.aspx.cs && git commit -m "docs(admin): document Dealers class responsibility"
+git add Admin\Orders.aspx.cs && git commit -m "docs(admin): document Orders class responsibility"
+git add Admin\Products.aspx.cs && git commit -m "docs(admin): document Products class responsibility"
+git add Admin\ProductVariants.aspx.cs && git commit -m "docs(admin): document ProductVariants class responsibility"
+git add Admin\Reports.aspx.cs && git commit -m "docs(admin): document Reports class responsibility"
+git add Admin\Users.aspx.cs && git commit -m "docs(admin): document Users class responsibility"
+git add Data\AppAuth.cs && git commit -m "docs(data): document AppAuth class responsibility"
+git add Data\DatabaseHelper.cs && git commit -m "docs(data): document DatabaseHelper class responsibility"
+git add Data\InventoryPdfParser.cs && git commit -m "docs(data): document InventoryPdfRow class responsibility"
+git add Data\PasswordHelper.cs && git commit -m "docs(data): document PasswordHelper class responsibility"
+git add Data\RouteScheduleSync.cs && git commit -m "docs(data): document RouteScheduleSync class responsibility"
+git add Dealer\AddCompanyReceipt.aspx.cs && git commit -m "docs(dealer): document AddCompanyReceipt class responsibility"
+git add Dealer\AddDispatch.aspx.cs && git commit -m "docs(dealer): document AddDispatch class responsibility"
+git add Dealer\AddInventory.aspx.cs && git commit -m "docs(dealer): document AddInventory class responsibility"
+git add Dealer\AddOrder.aspx.cs && git commit -m "docs(dealer): document AddOrder class responsibility"
+git add Dealer\AddReconciliation.aspx.cs && git commit -m "docs(dealer): document AddReconciliation class responsibility"
+git add Dealer\AddReturn.aspx.cs && git commit -m "docs(dealer): document AddReturn class responsibility"
+git add Dealer\AddRoute.aspx.cs && git commit -m "docs(dealer): document AddRoute class responsibility"
+git add Dealer\AddSalesman.aspx.cs && git commit -m "docs(dealer): document AddSalesman class responsibility"
+git add Dealer\AddShop.aspx.cs && git commit -m "docs(dealer): document AddShop class responsibility"
+git add Dealer\AddVehicle.aspx.cs && git commit -m "docs(dealer): document AddVehicle class responsibility"
+git add Dealer\AddVillage.aspx.cs && git commit -m "docs(dealer): document AddVillage class responsibility"
+git add Dealer\AddWeeklyRoutePlan.aspx.cs && git commit -m "docs(dealer): document AddWeeklyRoutePlan class responsibility"
+git add Dealer\CompanyReceipts.aspx.cs && git commit -m "docs(dealer): document CompanyReceipts class responsibility"
+git add Dealer\DailyClosing.aspx.cs && git commit -m "docs(dealer): document DailyClosing class responsibility"
+git add Dealer\DispatchDetails.aspx.cs && git commit -m "docs(dealer): document DispatchDetails class responsibility"
+git add Dealer\Dispatches.aspx.cs && git commit -m "docs(dealer): document Dispatches class responsibility"
+git add Dealer\Inventory.aspx.cs && git commit -m "docs(dealer): document Inventory class responsibility"
+git add Dealer\OrderDetails.aspx.cs && git commit -m "docs(dealer): document OrderDetails class responsibility"
+git add Dealer\Orders.aspx.cs && git commit -m "docs(dealer): document Orders class responsibility"
+git add Dealer\Reconciliations.aspx.cs && git commit -m "docs(dealer): document Reconciliations class responsibility"
+git add Dealer\Reports.aspx.cs && git commit -m "docs(dealer): document Reports class responsibility"
+git add Dealer\Returns.aspx.cs && git commit -m "docs(dealer): document Returns class responsibility"
+git add Dealer\RouteDetails.aspx.cs && git commit -m "docs(dealer): document RouteDetails class responsibility"
+git add Dealer\RouteHistory.aspx.cs && git commit -m "docs(dealer): document RouteHistory class responsibility"
+git add Dealer\Routes.aspx.cs && git commit -m "docs(dealer): document Routes class responsibility"
+git add Dealer\RouteVillageAssignment.aspx.cs && git commit -m "docs(dealer): document RouteVillageAssignment class responsibility"
+git add Dealer\SalesmanDetails.aspx.cs && git commit -m "docs(dealer): document SalesmanDetails class responsibility"
+git add Dealer\Salesmen.aspx.cs && git commit -m "docs(dealer): document Salesmen class responsibility"
+git add Dealer\ShopDetails.aspx.cs && git commit -m "docs(dealer): document ShopDetails class responsibility"
+git add Dealer\ShopOrders.aspx.cs && git commit -m "docs(dealer): document ShopOrders class responsibility"
+git add Dealer\StockTransactions.aspx.cs && git commit -m "docs(dealer): document StockTransactions class responsibility"
+git add Dealer\VehicleDetails.aspx.cs && git commit -m "docs(dealer): document VehicleDetails class responsibility"
+git add Dealer\VehicleLoading.aspx.cs && git commit -m "docs(dealer): document VehicleLoading class responsibility"
+git add Dealer\Vehicles.aspx.cs && git commit -m "docs(dealer): document Vehicles class responsibility"
+git add Dealer\VehicleStock.aspx.cs && git commit -m "docs(dealer): document VehicleStock class responsibility"
+git add Dealer\Villages.aspx.cs && git commit -m "docs(dealer): document Villages class responsibility"
+git add Dealer\WeeklyRoutePlans.aspx.cs && git commit -m "docs(dealer): document WeeklyRoutePlans class responsibility"
+``n
