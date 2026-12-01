@@ -526,7 +526,7 @@
         }
 
         /* Responsive */
-        @media (max-width: 767px) {
+        @media (max-width: 767.98px) {
             .or-header {
                 flex-wrap: wrap;
                 gap: 12px;
