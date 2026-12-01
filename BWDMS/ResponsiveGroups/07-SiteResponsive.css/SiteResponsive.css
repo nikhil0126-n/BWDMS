@@ -38,8 +38,16 @@
     body .rt-card table,
     body .orders-card table,
     body .or-table-wrap table,
-    body .bill-paper .table-responsive > table {
+    body .bill-paper .table-responsive > table.table-bordered {
         min-width: 600px !important;
+    }
+
+
+    /* Salesman Orders uses .or-table as mobile CARDS, not a data grid.
+       Forcing 600px on it would make every card horizontally scrollable. */
+
+    body .or-table-wrap table.or-table {
+        min-width: 0 !important;
     }
 
 
@@ -112,6 +120,7 @@
     body .ch-range,
     body .od-title-row,
     body .rd-heading,
+    body .rd-profile,
     body .rt-header,
     body .rt-actions,
     body .vl-head,
@@ -125,6 +134,7 @@
     body .vd-title-wrap,
     body .vd-vehicle-top,
     body .vs-pager,
+    body .rt-pager,
     body .dc-head,
     body .dc-actions,
     body .page-header,
@@ -172,6 +182,26 @@
     }
 
 
+    body .rd-profile {
+        gap: 16px !important;
+        padding: 18px !important;
+    }
+
+
+    body .rt-pager a,
+    body .rt-pager span {
+        min-width: 30px !important;
+        margin: 0 !important;
+    }
+
+
+    body #cblDays {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px 16px !important;
+    }
+
+
     /* --------------------------------------------------------------------
        Long values wrap; password / steps / chips stay inside the card.
        -------------------------------------------------------------------- */
@@ -179,9 +209,36 @@
     body .fp-email-chip,
     body .sd-row-value,
     body .sd-name,
+    body .rd-name,
+    body .vd-name,
+    body .vd-stat-value,
+    body .vd-stat-label,
+    body .sm-info span:last-child,
+    body .sd-list span:last-child,
     body .ch-card td,
     body .od-table td {
         overflow-wrap: anywhere !important;
+    }
+
+
+    /* Shop details styles its values with white-space:nowrap. */
+
+    body .sd-row-value {
+        white-space: normal !important;
+    }
+
+
+    /* Detail rows keep the label on the left but let a long value
+       (email, vehicle number, code) drop onto the next line. */
+
+    body .sd-list > div {
+        flex-wrap: wrap !important;
+    }
+
+
+    body .sm-info span:last-child,
+    body .sd-list span:last-child {
+        min-width: 0 !important;
     }
 
 
@@ -229,6 +286,25 @@
         flex: 0 0 100% !important;
         max-width: 100% !important;
     }
+
+
+    /* These pages already collapse their own stat grids here; the shared
+       two-up rule above must not force them back into two columns. */
+
+    body .sm-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+/* Very small phones: the remaining two-up tiles become one per row. */
+
+@media (max-width: 420px) {
+
+    body .sd-tiles,
+    body .vd-stat-grid {
+        grid-template-columns: 1fr !important;
+    }
 }
 
 
@@ -244,5 +320,39 @@
 
     body .sidebar.sw-sidebar {
         width: 220px !important;
+    }
+
+
+    /* Salesman "Orders Summary": 6rem left gap + 210px right column
+       cannot fit in the narrow tablet content area. */
+
+    body .co-sum-totals {
+        flex-wrap: wrap !important;
+        gap: 1rem !important;
+        padding: 1rem !important;
+    }
+
+
+    body .co-sum-totals .co-sum-left {
+        flex-wrap: wrap !important;
+        gap: 1.5rem !important;
+    }
+
+
+    body .co-sum-right {
+        min-width: 0 !important;
+        flex: 1 1 100% !important;
+    }
+
+
+    /* Route summary: keep the close button on a full-width row. */
+
+    body .rt-stats {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+
+    body .rt-card .btn {
+        grid-column: 1 / -1;
     }
 }
