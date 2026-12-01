@@ -1,9 +1,12 @@
-﻿using System;
+using System;
 using System.Data.SqlClient;
 using BWDMS.Data;
 
 namespace BWDMS.Account
 {
+    /// <summary>
+    /// Code-behind for the CreateAdmin screen (Account area).
+    /// </summary>
     public partial class CreateAdmin : System.Web.UI.Page
     {
         protected void btnCreate_Click(object sender, EventArgs e)
