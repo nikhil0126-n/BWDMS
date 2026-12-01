@@ -33,7 +33,6 @@ namespace BWDMS.Admin
                 BindVariants();
             }
         }
-
         private void BindVariants()
         {
             string query = @"
@@ -189,7 +188,6 @@ namespace BWDMS.Admin
                             throw;
                         }
                     }
-
                     savedRows++;
                     totalPackets += packets;
                 }
