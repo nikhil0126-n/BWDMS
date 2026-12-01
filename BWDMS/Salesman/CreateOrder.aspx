@@ -1714,8 +1714,7 @@
 
                 ['coDetails', 'coBuilder', 'MainContent_pnlLines',
                  'MainContent_pnlNoLines', 'btnAddProducts',
-                 'MainContent_lblMessage',
-                 'offlineNote'].forEach(sumHide);
+                 'MainContent_lblMessage'].forEach(sumHide);
 
                 Array.prototype.forEach.call(
                     document.querySelectorAll(
@@ -1743,8 +1742,7 @@
             function backToForm() {
                 ['coDetails', 'coBuilder', 'MainContent_pnlLines',
                  'MainContent_pnlNoLines', 'btnAddProducts',
-                 'MainContent_lblMessage',
-                 'offlineNote'].forEach(sumShow);
+                 'MainContent_lblMessage'].forEach(sumShow);
 
                 Array.prototype.forEach.call(
                     document.querySelectorAll(
@@ -1848,51 +1846,8 @@
                     saveButton.click();
                 });
             }
-
-            var button = document.getElementById('btnSaveOffline');
-            if (!button) {
-                return;
-            }
-            button.addEventListener('click', function () {
-                var lines = currentLines();
-                if (!lines.length) {
-                    window.alert(
-                        'Add at least one order line before saving it ' +
-                        'offline.');
-                    return;
-                }
-                var shop = document.getElementById(
-                    'MainContent_ddlShop');
-                var orderDate = document.getElementById(
-                    'MainContent_txtOrderDate');
-                var remarks = document.getElementById(
-                    'MainContent_txtRemarks');
-                var schedule = shop
-                    ? shop.options[shop.selectedIndex]
-                    : null;
-                BwdmsOffline.capture({
-                    shopId: shop ? shop.value : '',
-                    shopName: schedule ? schedule.text : '',
-                    routeScheduleId: shop
-                        ? (shop.getAttribute('data-schedule') || '')
-                        : '',
-                    orderDate: orderDate ? orderDate.value : '',
-                    remarks: remarks ? remarks.value : '',
-                    lines: lines
-                }).then(function (order) {
-                    window.alert(
-                        'Saved on this device.\n\nReference: ' +
-                        order.clientOrderId +
-                        '\n\nThis order has NOT reached the server yet. ' +
-                        'It will be sent automatically when you are back ' +
-                        'online, or from the Offline Queue.');
-                    refreshBadge();
-                }).catch(function (e) {
-                    window.alert('Could not save offline: ' + e);
-                });
-            });
-            window.addEventListener('online', refreshBadge);
         });
+
     })();
 </script>
 </asp:Content>
