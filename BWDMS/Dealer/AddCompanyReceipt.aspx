@@ -36,6 +36,7 @@
             </h3>
 
 
+
             <p class="text-muted mb-0 page-subtitle">
 
                 <asp:Label
@@ -47,6 +48,7 @@
             </p>
 
         </div>
+
 
 
         <a href="CompanyReceipts.aspx"
@@ -61,6 +63,7 @@
     </div>
 
 
+
     <div class="dashboard-card">
 
 
@@ -70,6 +73,7 @@
             Visible="false"
             CssClass="alert d-block">
         </asp:Label>
+
 
 
         <asp:Label
@@ -97,9 +101,11 @@
                 </label>
 
 
+
                 <small class="text-muted d-block mb-1">
                     Unique for your dealership - the suggested number can be changed.
                 </small>
+
 
 
                 <asp:TextBox
@@ -108,6 +114,7 @@
                     CssClass="form-control"
                     MaxLength="100">
                 </asp:TextBox>
+
 
 
                 <asp:RequiredFieldValidator
@@ -123,6 +130,7 @@
             </div>
 
 
+
             <div class="col-md-3">
 
                 <label class="form-label fw-semibold">
@@ -134,12 +142,14 @@
                 </label>
 
 
+
                 <asp:TextBox
                     ID="txtReceiptDate"
                     runat="server"
                     CssClass="form-control"
                     placeholder="YYYY-MM-DD">
                 </asp:TextBox>
+
 
 
                 <asp:RequiredFieldValidator
@@ -152,6 +162,7 @@
                     Display="Dynamic">
                 </asp:RequiredFieldValidator>
 
+
                 <asp:RegularExpressionValidator
                     ID="revReceiptDate"
                     ValidationGroup="Receipt"
@@ -162,6 +173,7 @@
                     CssClass="text-danger small"
                     Display="Dynamic">
                 </asp:RegularExpressionValidator>
+
 
             </div>
 
@@ -180,6 +192,7 @@
                     MaxLength="200"
                     placeholder="Balaji Wafers invoice / challan no.">
                 </asp:TextBox>
+
 
                 <asp:RequiredFieldValidator
                     ID="rfvtxtCompanyInvoiceNo"
