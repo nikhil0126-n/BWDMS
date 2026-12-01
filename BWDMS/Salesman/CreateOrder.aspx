@@ -1427,31 +1427,6 @@
 
                 </a>
 
-                <!--
-                  Offline capture. The button below is plain HTML on purpose:
-                  it never posts back, it writes the draft straight into the
-                  local queue so it works with no network at all.
-                
-                <button
-                    type="button"
-                    id="btnSaveOffline"
-                    class="co-btn-outline">
-
-                    <i class="bi bi-cloud-slash"></i>
-
-                    Save Offline
-
-                </button>
-
-                <a href="OfflineQueue.aspx"
-                   class="btn btn-link btn-sm">
-
-                    Offline Queue
-
-                    <span id="offlineBadge" class="badge bg-danger d-none"></span>
-
-                </a>
-                    -->
 
             </div>
 
@@ -1466,86 +1441,10 @@
 
         </div>
 
-        <div id="offlineNote" class="alert alert-warning d-none mt-3"></div>
 
 
-<script src="../Scripts/OfflineSync.js"></script>
 <script type="text/javascript">
     (function () {
-        function refreshBadge() {
-            if (!window.BwdmsOffline) {
-                return;
-            }
-            BwdmsOffline.counts().then(function (c) {
-                var waiting = c.pending + c.syncing + c.failed;
-                var badge = document.getElementById('offlineBadge');
-                if (badge) {
-                    if (waiting > 0) {
-                        badge.textContent = String(waiting);
-                        badge.classList.remove('d-none');
-                    } else {
-                        badge.classList.add('d-none');
-                    }
-                }
-                var note = document.getElementById('offlineNote');
-                if (!note) {
-                    return;
-                }
-                if (!BwdmsOffline.isOnline()) {
-                    note.className = 'alert alert-warning mt-3';
-                    note.textContent =
-                        'You are offline. "Proceed to Summary" will not ' +
-                        'reach the server - use "Save Offline" instead. ' +
-                        'Orders are kept on this device until they are ' +
-                        'confirmed.';
-                } else if (c.failed > 0) {
-                    note.className = 'alert alert-danger mt-3';
-                    note.textContent =
-                        c.failed + ' offline order(s) were rejected by the ' +
-                        'server. Open the Offline Queue to see why.';
-                } else {
-                    note.className = 'alert d-none mt-3';
-                }
-            });
-        }
-        function currentLines() {
-            var rows = [];
-            var table = document.getElementById('MainContent_rpLines');
-            if (!table) {
-                table = document.querySelector('.co-table tbody');
-            }
-            if (!table) {
-                return rows;
-            }
-            Array.prototype.forEach.call(
-                table.querySelectorAll('tr'),
-                function (tr) {
-                    var qty = tr.querySelector('input[type=number]');
-                    if (!qty) {
-                        return;
-                    }
-                    var quantity = parseInt(qty.value, 10) || 0;
-                    if (quantity <= 0) {
-                        return;
-                    }
-                    var cells = tr.querySelectorAll('td');
-                    var priceCell = cells[cells.length - 2];
-                    var totalCell = cells[cells.length - 1];
-                    rows.push({
-                        quantity: quantity,
-                        quantityPackets: parseInt(
-                            (cells[2] ? cells[2].textContent : '1').trim(),
-                            10) || quantity,
-                        unitPrice: parseFloat(
-                            (priceCell ? priceCell.textContent : '0')
-                                .replace(/[^0-9.]/g, '')) || 0,
-                        lineTotal: parseFloat(
-                            (totalCell ? totalCell.textContent : '0')
-                                .replace(/[^0-9.]/g, '')) || 0
-                    });
-                });
-            return rows;
-        }
         function toggleBuilder(forceOpen, stayPut) {
             var builder = document.getElementById('coBuilder');
             if (!builder) {
@@ -1588,7 +1487,8 @@
                 return;
             }
             var note = builder.querySelector('.co-noprods');
-            if (ddl.options.length <= 1) {
+            var count = ddl.querySelectorAll("input[type=radio]").length;
+            if (count <= 1) {
                 if (!note) {
                     note = document.createElement('div');
                     note.className = 'alert alert-info co-noprods mt-2 mb-0';
@@ -1631,7 +1531,6 @@
             return groupInvalid('LineAdd');
         }
         document.addEventListener('DOMContentLoaded', function () {
-            refreshBadge();
 
             var detailsBtn = document.getElementById('btnDetails');
             if (detailsBtn) {
