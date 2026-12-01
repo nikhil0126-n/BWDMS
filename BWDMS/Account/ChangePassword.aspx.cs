@@ -6,6 +6,9 @@ using BWDMS.Data;
 
 namespace BWDMS.Account
 {
+    /// <summary>
+    /// Code-behind for the ChangePassword screen (Account area).
+    /// </summary>
     public partial class ChangePassword : System.Web.UI.Page
     {
         private int UserId

@@ -169,6 +169,17 @@
                                 </a>
 
 
+                                <a href='<%# "AddDealerStock.aspx?id=" + Eval("UserId") %>'
+                                   class="btn btn-sm btn-outline-success"
+                                   title="Add stock to dealer warehouse">
+
+                                    <i class="bi bi-box-arrow-in-down"></i>
+
+                                    Add Stock
+
+                                </a>
+
+
                                 <asp:LinkButton
                                     ID="btnToggle"
                                     runat="server"

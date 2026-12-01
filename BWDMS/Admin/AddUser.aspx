@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add User">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add User">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -235,23 +232,7 @@
                     AutoPostBack="true"
                     OnSelectedIndexChanged="ddlRole_Changed">
 
-                    <asp:ListItem
-                        Text="Admin"
-                        Value="Admin">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Dealer"
-                        Value="Dealer">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Salesman"
-                        Value="Salesman"
-                        Selected="True">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 
@@ -347,18 +328,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem
-                        Text="Active"
-                        Value="1"
-                        Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem
-                        Text="Inactive"
-                        Value="0">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 

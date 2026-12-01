@@ -7,6 +7,9 @@ using BWDMS.Data;
 
 namespace BWDMS.Dealer
 {
+    /// <summary>
+    /// Code-behind for the WeeklyRoutePlans screen (Dealer area).
+    /// </summary>
     public partial class WeeklyRoutePlans : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)

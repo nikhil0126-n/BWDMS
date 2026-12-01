@@ -1,9 +1,12 @@
-﻿using System;
+using System;
 using System.Data.SqlClient;
 using BWDMS.Data;
 
 namespace BWDMS.Account
 {
+    /// <summary>
+    /// Code-behind for the Login screen (Account area).
+    /// </summary>
     public partial class Login : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)

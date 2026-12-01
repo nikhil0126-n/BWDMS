@@ -142,6 +142,14 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
+                LookupHelper.Bind(ddlWeightUnit, "WeightUnit");
+
+
                 SetFormMode();
 
                 BindUnits();
@@ -1336,7 +1344,8 @@ namespace BWDMS.Admin
 
                 string read = @"
                     SELECT ProductOptionId,
-                           DATEDIFF(day, EffectiveFrom, @Today) = 0
+                           CASE WHEN DATEDIFF(day, EffectiveFrom, @Today) = 0
+                                THEN 1 ELSE 0 END
                     FROM ProductPrices
                     WHERE PriceId = @PriceId";
 

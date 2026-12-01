@@ -135,19 +135,7 @@
                     AutoPostBack="true"
                     OnSelectedIndexChanged="FilterChanged">
 
-                    <asp:ListItem Text="All Roles" Value="" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Admin" Value="Admin">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Dealer" Value="Dealer">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Salesman" Value="Salesman">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 

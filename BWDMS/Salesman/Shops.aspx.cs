@@ -55,6 +55,11 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ShopVisitStatus");
+
+
                 LoadShops();
 
                 if (Request.QueryString["denied"] == "1")

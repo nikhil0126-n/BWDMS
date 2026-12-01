@@ -56,6 +56,9 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlReport, "SalesmanReportType");
                 LoadKpis();
                 RunReport();
             }

@@ -83,6 +83,8 @@ namespace BWDMS.Salesman
             string query = @"
                 SELECT TOP 1
                     r.RouteName,
+                    ISNULL(r.RouteType, N'') AS RouteType,
+                    rs.DayOfWeek,
                     ISNULL(v.VehicleNumber, '-') AS VehicleNumber,
                     VillageCount =
                         ISNULL(
@@ -94,14 +96,35 @@ namespace BWDMS.Salesman
                                   AND rvs.IsActive = 1
                             ),
                             0),
-                    rs.IsActive
+                    rs.IsActive,
+                    ISNULL(rs.IsClosed, 0) AS IsClosed,
+                    rs.StockDate
                 FROM RouteSchedules rs
                 INNER JOIN Routes r
                     ON r.RouteId = rs.RouteId
                 LEFT JOIN Vehicles v
                     ON v.VehicleId = rs.VehicleId
                 WHERE rs.SalesmanId = @SalesmanId
-                ORDER BY r.RouteName, rs.RouteScheduleId";
+                  AND rs.IsActive = 1
+                  AND r.IsActive = 1
+                  AND
+                  (
+                      (
+                          rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
+                          AND
+                          (
+                              ISNULL(rs.IsClosed, 0) = 0
+                              OR rs.StockDate IS NULL
+                              OR rs.StockDate <> CAST(GETDATE() AS DATE)
+                          )
+                      )
+                      OR ISNULL(r.RouteType, N'') = N'Order Taking'
+                  )
+                ORDER BY
+                    CASE WHEN rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
+                              AND ISNULL(rs.IsClosed, 0) = 0
+                         THEN 0 ELSE 1 END,
+                    r.RouteName, rs.RouteScheduleId";
 
             using (SqlConnection con = DatabaseHelper.GetConnection())
             {
@@ -137,17 +160,58 @@ namespace BWDMS.Salesman
 
                     int villageCount = Convert.ToInt32(row["VillageCount"]);
 
+                    string routeType =
+                        Convert.ToString(row["RouteType"]);
+                    string day =
+                        Convert.ToString(row["DayOfWeek"]);
+
+                    bool isOrderTaking =
+                        routeType.Equals("Order Taking",
+                            StringComparison.OrdinalIgnoreCase);
+
                     lblRouteName.Text =
                         Convert.ToString(row["RouteName"]);
 
-                    lblVehicle.Text =
-                        Convert.ToString(row["VehicleNumber"]);
+                    lblVehicle.Text = isOrderTaking
+                        ? day
+                        : Convert.ToString(row["VehicleNumber"]);
+
+                    bool isClosed =
+                        row["IsClosed"] != DBNull.Value &&
+                        Convert.ToBoolean(row["IsClosed"]) &&
+                        row["StockDate"] != DBNull.Value &&
+                        Convert.ToDateTime(row["StockDate"]).Date ==
+                        DateTime.Today;
 
                     lblRouteStatus.Text =
-                        isActive ? "On Route" : "Inactive";
+                        isOrderTaking ? "Order Taking"
+                        : isClosed ? "Route Closed"
+                        : isActive ? "On Route" : "Inactive";
 
                     rtPill.Attributes["class"] =
-                        isActive ? "rt-pill" : "rt-pill off";
+                        isActive && !isClosed && !isOrderTaking
+                            ? "rt-pill"
+                            : "rt-pill off";
+
+                    btnSummaryClose.Enabled =
+                        !isOrderTaking && !isClosed;
+
+                    if (isOrderTaking)
+                    {
+                        ShowMessage(
+                            "Today's ready-stock route is closed. " +
+                            "This is your next order-taking route (" +
+                            day + ").",
+                            true);
+                    }
+                    else if (isClosed)
+                    {
+                        ShowMessage(
+                            "Route closed for today. No more bills can " +
+                            "be made. Your order-taking route is now on " +
+                            "the dashboard.",
+                            true);
+                    }
 
                     lblVillages.Text =
                         villageCount == 1
@@ -171,9 +235,10 @@ namespace BWDMS.Salesman
                     vs.ReturnedPackets,
                     vs.DamagedPackets
                 FROM VehicleStock vs
-                WHERE vs.SalesmanId = @SalesmanId
-                ORDER BY vs.StockDate DESC,
-                         vs.VehicleStockId DESC";
+                WHERE (vs.SalesmanId = @SalesmanId
+                       OR vs.SalesmanId IS NULL)
+                  AND vs.StockDate = CAST(GETDATE() AS DATE)
+                ORDER BY vs.VehicleStockId DESC";
 
             using (SqlConnection con = DatabaseHelper.GetConnection())
             {
@@ -254,25 +319,21 @@ namespace BWDMS.Salesman
                             ELSE 0
                         END
                 FROM Shops s
-                LEFT JOIN Villages vi
+                INNER JOIN Villages vi
                     ON vi.VillageId = s.VillageId
+                INNER JOIN RouteVillages rv
+                    ON rv.VillageId = s.VillageId
+                   AND rv.IsActive = 1
+                INNER JOIN Routes r
+                    ON r.RouteId = rv.RouteId
+                   AND r.IsActive = 1
+                INNER JOIN RouteSchedules rs
+                    ON rs.RouteId = r.RouteId
+                   AND rs.SalesmanId = @SalesmanId
+                   AND rs.IsActive = 1
+                   AND rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
                 WHERE s.IsActive = 1
-                  AND
-                  (
-                    s.RouteScheduleId IN
-                    (
-                        SELECT rs2.RouteScheduleId
-                        FROM RouteSchedules rs2
-                        WHERE rs2.SalesmanId = @SalesmanId
-                    )
-                    OR s.RouteId IN
-                    (
-                        SELECT rs3.RouteId
-                        FROM RouteSchedules rs3
-                        WHERE rs3.SalesmanId = @SalesmanId
-                    )
-                  )
-                ORDER BY s.ShopName";
+                ORDER BY rs.DayOfWeek, rv.VisitSequence, s.ShopName";
 
             DataTable dt = new DataTable();
 
@@ -295,6 +356,102 @@ namespace BWDMS.Salesman
             gvRoutes.DataBind();
 
             lblStopCount.Text = dt.Rows.Count.ToString();
+        }
+
+
+        protected void btnSummaryClose_Click(
+            object sender,
+            EventArgs e)
+        {
+            var summary = new System.Text.StringBuilder();
+
+            string stockQuery = @"
+                SELECT
+                    p.ProductName + ' - ' + v.VariantName AS Product,
+                    SUM(
+                        ISNULL(vs.LoadedPackets, 0)
+                        - ISNULL(vs.SoldPackets, 0)
+                        - ISNULL(vs.ReturnedPackets, 0)
+                        - ISNULL(vs.DamagedPackets, 0)
+                    ) AS Remaining
+                FROM VehicleStock vs
+                INNER JOIN ProductVariants v
+                    ON v.ProductVariantId = vs.ProductVariantId
+                INNER JOIN Products p
+                    ON p.ProductId = v.ProductId
+                WHERE (vs.SalesmanId = @SalesmanId
+                       OR vs.SalesmanId IS NULL)
+                  AND vs.StockDate = CAST(GETDATE() AS DATE)
+                GROUP BY p.ProductName, v.VariantName
+                ORDER BY p.ProductName, v.VariantName";
+
+            int total = 0;
+
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            {
+                con.Open();
+
+                using (SqlCommand cmd = new SqlCommand(stockQuery, con))
+                {
+                    cmd.Parameters.Add(
+                        "@SalesmanId",
+                        SqlDbType.Int).Value = SalesmanId;
+
+                    using (SqlDataReader reader = cmd.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int remaining = ToInt(reader["Remaining"]);
+                            total += remaining;
+
+                            summary.Append(
+                                Server.HtmlEncode(
+                                    reader["Product"].ToString()) +
+                                ": " + remaining + " pkt<br />");
+                        }
+                    }
+                }
+
+                if (summary.Length == 0)
+                {
+                    summary.Append("No stock on vehicle.<br />");
+                }
+
+                summary.Insert(0, "Remaining vehicle stock:<br />");
+                summary.Append("<strong>Total: " + total +
+                               " packets</strong>");
+
+                // Close today's ready-stock schedule so no new bills
+                // can be raised against it.
+                using (SqlCommand cmd = new SqlCommand(@"
+                    UPDATE rs
+                    SET IsClosed = 1,
+                        StockDate = CAST(GETDATE() AS DATE),
+                        ClosedAt = GETDATE()
+                    FROM RouteSchedules rs
+                    INNER JOIN Routes r ON r.RouteId = rs.RouteId
+                    WHERE rs.SalesmanId = @SalesmanId
+                      AND rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
+                      AND ISNULL(rs.IsClosed, 0) = 0
+                      AND ISNULL(r.RouteType, N'') <> N'Order Taking'", con))
+                {
+                    cmd.Parameters.Add(
+                        "@SalesmanId",
+                        SqlDbType.Int).Value = SalesmanId;
+
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            ShowMessage(
+                summary.ToString() +
+                "<br />Route closed for today. No more bills can be " +
+                "made. Your order-taking route is now on the dashboard.",
+                true);
+
+            LoadRoute();
+            LoadStock();
+            LoadStops();
         }
 
 

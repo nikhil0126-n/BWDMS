@@ -90,7 +90,7 @@ public class CollectionHistoryHandler : IHttpHandler
                             time = reader["CollectionTime"].ToString(),
                             amount = Convert.ToDecimal(reader["Amount"]),
                             mode = reader["PaymentMode"].ToString(),
-                            ref = reader["ReferenceNumber"] == DBNull.Value ? "" : reader["ReferenceNumber"].ToString(),
+                            reference = reader["ReferenceNumber"] == DBNull.Value ? "" : reader["ReferenceNumber"].ToString(),
                             notes = reader["Notes"] == DBNull.Value ? "" : reader["Notes"].ToString()
                         });
                     }

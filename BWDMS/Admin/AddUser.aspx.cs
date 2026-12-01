@@ -6,6 +6,9 @@ using BWDMS.Data;
 
 namespace BWDMS.Admin
 {
+    /// <summary>
+    /// Code-behind for the AddUser screen (Admin area).
+    /// </summary>
     public partial class AddUser : System.Web.UI.Page
     {
         // ============================================================
@@ -86,6 +89,16 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
+                LookupHelper.Bind(ddlRole, "Role");
+
+                ddlRole.SelectedValue = "Salesman";
+
+
                 LoadDealers(null);
 
                 if (TargetUserId > 0)

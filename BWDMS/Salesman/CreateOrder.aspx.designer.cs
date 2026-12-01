@@ -129,7 +129,7 @@ namespace BWDMS.Salesman
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlVariant;
+        protected global::System.Web.UI.WebControls.RadioButtonList ddlVariant;
 
         /// <summary>
         /// rfvVariant control.
@@ -147,7 +147,7 @@ namespace BWDMS.Salesman
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.DropDownList ddlUnit;
+        protected global::System.Web.UI.WebControls.RadioButtonList ddlUnit;
 
         /// <summary>
         /// rfvUnit control.
@@ -283,5 +283,14 @@ namespace BWDMS.Salesman
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Button btnSave;
+
+        protected global::System.Web.UI.WebControls.Repeater rptMatrix;
+
+        /// <summary>
+        /// litPaymentMethods control.
+        /// </summary>
+        protected global::System.Web.UI.WebControls.Literal litPaymentMethods;
+        protected global::System.Web.UI.WebControls.Button btnAddAll;
+
     }
 }

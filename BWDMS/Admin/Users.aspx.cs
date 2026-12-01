@@ -50,6 +50,9 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlRole, "RoleFilter");
                 LoadUsers();
 
                 ShowFlashMessage();

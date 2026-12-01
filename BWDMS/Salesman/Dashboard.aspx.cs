@@ -383,6 +383,8 @@ namespace BWDMS.Salesman
             string query = @"
                 SELECT TOP 1
                     r.RouteName,
+                    ISNULL(r.RouteType, N'') AS RouteType,
+                    rs.DayOfWeek,
                     ISNULL(NULLIF(LTRIM(RTRIM(v.VehicleNumber)), ''), '') AS VehicleNumber
                 FROM RouteSchedules rs
                 INNER JOIN Routes r
@@ -390,10 +392,16 @@ namespace BWDMS.Salesman
                 LEFT JOIN Vehicles v
                     ON v.VehicleId = rs.VehicleId
                 WHERE rs.SalesmanId = @SalesmanId
-                  AND rs.DayOfWeek = @Today
                   AND rs.IsActive = 1
                   AND r.IsActive = 1
-                ORDER BY r.RouteName, rs.RouteScheduleId;";
+                  AND (rs.IsClosed = 0
+                       OR rs.StockDate <> CAST(GETDATE() AS DATE)
+                       OR rs.StockDate IS NULL)
+                  AND (rs.DayOfWeek = @Today
+                       OR ISNULL(r.RouteType, N'') = N'Order Taking')
+                ORDER BY
+                    CASE WHEN rs.DayOfWeek = @Today THEN 0 ELSE 1 END,
+                    r.RouteName, rs.RouteScheduleId;";
 
             using (SqlConnection con =
                 DatabaseHelper.GetConnection())
@@ -421,16 +429,30 @@ namespace BWDMS.Salesman
                                 Convert.ToString(reader["RouteName"]);
                             string vehicle =
                                 Convert.ToString(reader["VehicleNumber"]);
+                            string routeType =
+                                Convert.ToString(reader["RouteType"]);
+                            string day =
+                                Convert.ToString(reader["DayOfWeek"]);
 
                             lblTodayRoute.Text =
                                 string.IsNullOrWhiteSpace(routeName)
                                     ? "No route assigned"
                                     : routeName;
 
-                            lblRouteSubtext.Text =
-                                string.IsNullOrWhiteSpace(vehicle)
-                                    ? "Assigned beat"
-                                    : "Vehicle: " + vehicle;
+                            if (routeType.Equals("Order Taking",
+                                    StringComparison.OrdinalIgnoreCase))
+                            {
+                                lblRouteSubtext.Text =
+                                    "Order Taking - " + day;
+                            }
+                            else if (string.IsNullOrWhiteSpace(vehicle))
+                            {
+                                lblRouteSubtext.Text = "Assigned beat";
+                            }
+                            else
+                            {
+                                lblRouteSubtext.Text = "Vehicle: " + vehicle;
+                            }
 
                             return;
                         }

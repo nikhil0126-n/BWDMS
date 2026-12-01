@@ -390,31 +390,7 @@
                         AutoPostBack="true"
                         OnSelectedIndexChanged="ReportChanged">
 
-                        <asp:ListItem Text="Users by Role" Value="users" Selected="True">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Orders by Status" Value="orders">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Products by Category" Value="products">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Shops by Dealer" Value="shops">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Stock Value by Dealer" Value="stock">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Orders by Source" Value="ordersource">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Returns" Value="returns">
-                        </asp:ListItem>
-
-                        <asp:ListItem Text="Company Receipts" Value="receipts">
-                        </asp:ListItem>
-
-                    </asp:DropDownList>
+                        </asp:DropDownList>
 
                 </div>
 

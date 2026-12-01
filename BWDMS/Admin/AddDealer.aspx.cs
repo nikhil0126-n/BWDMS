@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Data;
 using System.Data.SqlClient;
 using BWDMS.Data;
@@ -13,12 +13,16 @@ namespace BWDMS.Admin
     // optional and a blank password keeps the current hash.
     // ================================================================
 
+    /// <summary>
+
+    /// Code-behind for the AddDealer screen (Admin area).
+
+    /// </summary>
+
     public partial class AddDealer : System.Web.UI.Page
     {
         // 0 = add mode, > 0 = edit mode.
         private int EditId { get; set; }
-
-
         protected void Page_Load(object sender, EventArgs e)
         {
             // Prevent caching
@@ -63,7 +67,6 @@ namespace BWDMS.Admin
                 return;
             }
 
-
             int editId;
 
             int.TryParse(
@@ -75,6 +78,11 @@ namespace BWDMS.Admin
 
             if (!IsPostBack && EditId > 0)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 ApplyEditMode();
 
                 if (!LoadDealer())

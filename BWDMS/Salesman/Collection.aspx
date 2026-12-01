@@ -186,11 +186,7 @@
                     CssClass="form-select"
                     AutoPostBack="true"
                     OnSelectedIndexChanged="FilterChanged">
-                    <asp:ListItem Text="All Shops" Value="all" />
-                    <asp:ListItem Text="Has Outstanding" Value="outstanding" />
-                    <asp:ListItem Text="Over Credit Limit" Value="overlimit" />
-                    <asp:ListItem Text="Collected Today" Value="collectedtoday" />
-                </asp:DropDownList>
+                    </asp:DropDownList>
             </div>
         </div>
 
@@ -210,6 +206,7 @@
                 AllowPaging="true"
                 OnPageIndexChanging="gvShops_PageIndexChanging"
                 OnRowCommand="gvShops_RowCommand"
+                OnRowDataBound="gvShops_RowDataBound"
                 PageSize="25"
                 PagerSettings-Mode="NumericFirstLast"
                 PagerSettings-PageButtonCount="10"
@@ -247,10 +244,6 @@
                             <span class='<%# Convert.ToDecimal(Eval("OutstandingBalance")) > 0 ? "text-danger fw-bold" : "text-success" %>'>
                                 ₹<%#: Convert.ToDecimal(Eval("OutstandingBalance")).ToString("N2") %>
                             </span>
-                            <br />
-                            <small class="text-muted">
-                                Limit: ₹<%#: Convert.ToDecimal(Eval("CreditLimit")).ToString("N2") %>
-                            </small>
                         </ItemTemplate>
                     </asp:TemplateField>
 
@@ -277,12 +270,7 @@
                                     runat="server"
                                     CssClass="form-select"
                                     Width="100px">
-                                    <asp:ListItem Text="Cash" Value="Cash" />
-                                    <asp:ListItem Text="UPI" Value="UPI" />
-                                    <asp:ListItem Text="Card" Value="Card" />
-                                    <asp:ListItem Text="Cheque" Value="Cheque" />
-                                    <asp:ListItem Text="Bank Transfer" Value="Bank Transfer" />
-                                </asp:DropDownList>
+                                    </asp:DropDownList>
                                 <asp:TextBox
                                     ID="txtReference"
                                     runat="server"

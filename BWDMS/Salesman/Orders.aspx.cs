@@ -56,6 +56,11 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "OrderStatusFull");
+
+
                 bool orderPlaced =
                     Request.QueryString["saved"] == "1" &&
                     ShowOrderSuccess();
@@ -93,7 +98,7 @@ namespace BWDMS.Salesman
                 SELECT
                     o.OrderNumber,
                     OrderDateText =
-                        CONVERT(NVARCHAR(10), o.OrderDate, 106),
+                        CONVERT(NVARCHAR(11), o.OrderDate, 106),
                     o.GrandTotal,
                     s.ShopName
                 FROM Orders o
@@ -176,7 +181,7 @@ namespace BWDMS.Salesman
                     o.OrderId,
                     o.OrderNumber,
                     OrderDateText =
-                        CONVERT(NVARCHAR(10), o.OrderDate, 106),
+                        CONVERT(NVARCHAR(11), o.OrderDate, 106),
                     DeliveryDateText =
                         CASE
                             WHEN o.DeliveryDate IS NULL THEN '-'

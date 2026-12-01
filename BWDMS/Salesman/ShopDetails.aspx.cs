@@ -92,6 +92,9 @@ namespace BWDMS.Salesman
 
             shopLoaded = LoadShopHeader();
 
+            lnkCreateOrder.HRef =
+                ResolveUrl("~/Salesman/CreateOrder.aspx?id=" + ShopId);
+
             if (!shopLoaded)
             {
                 Response.Redirect("~/Salesman/Shops.aspx?denied=1");
@@ -121,8 +124,6 @@ namespace BWDMS.Salesman
                     s.OwnerName,
                     s.Phone,
                     s.Address,
-                    s.OpeningBalance,
-                    s.CreditLimit,
                     VillageName = ISNULL(v.VillageName, '-'),
                     RouteName = ISNULL(
                         CASE
@@ -202,18 +203,6 @@ namespace BWDMS.Salesman
 
                         lblVillage.Text =
                             reader["VillageName"].ToString();
-
-                        lblOpeningBalance.Text =
-                            "₹" + Convert.ToDecimal(
-                                reader["OpeningBalance"])
-                                .ToString("N0");
-
-                        lblCreditLimit.Text =
-                            reader["CreditLimit"] == DBNull.Value
-                                ? "-"
-                                : "₹" + Convert.ToDecimal(
-                                      reader["CreditLimit"])
-                                      .ToString("N0");
 
                         return true;
                     }
@@ -305,9 +294,7 @@ namespace BWDMS.Salesman
                              FROM Orders o
                              WHERE o.ShopId = @ShopId
                                AND o.OrderDate >= @VisitCutOff),
-                            0),
-                    OpeningBalance = s.OpeningBalance,
-                    CreditLimit = s.CreditLimit
+                            0)
                 FROM Shops s
                 WHERE s.ShopId = @ShopId";
 
@@ -353,32 +340,13 @@ namespace BWDMS.Salesman
                                 reader["MonthSales"])
                                 .ToString("N0");
 
-                        // Calculate outstanding: OpeningBalance + AllSales - TotalCollections
-                        decimal openingBalance = Convert.ToDecimal(reader["OpeningBalance"]);
+                        // Outstanding = Sales - Collections (no opening balance / credit)
                         decimal allSales = Convert.ToDecimal(reader["AllSales"]);
                         decimal totalCollections = Convert.ToDecimal(reader["TotalCollections"]);
-                        decimal outstanding = openingBalance + allSales - totalCollections;
+                        decimal outstanding = allSales - totalCollections;
 
                         lblOutstanding.Text =
                             "₹" + outstanding.ToString("N0");
-
-                        // Show credit limit status
-                        decimal creditLimit = reader["CreditLimit"] == DBNull.Value
-                            ? decimal.MaxValue
-                            : Convert.ToDecimal(reader["CreditLimit"]);
-
-                        if (outstanding > creditLimit)
-                        {
-                            lblOutstanding.CssClass = "text-danger fw-bold";
-                            lblCreditStatus.Text =
-                                "<span class='text-danger fw-bold'><i class='bi bi-exclamation-triangle-fill me-1'></i>OVER CREDIT LIMIT</span>";
-                        }
-                        else
-                        {
-                            lblOutstanding.CssClass = "text-success fw-bold";
-                            lblCreditStatus.Text =
-                                "<span class='text-success'><i class='bi bi-check-circle-fill me-1'></i>Within Credit Limit</span>";
-                        }
 
                         // Month collections
                         decimal monthCollections = Convert.ToDecimal(reader["MonthCollections"]);

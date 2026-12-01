@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add Variant">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add Variant">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -187,19 +184,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="g" Value="g" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="kg" Value="kg">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="ml" Value="ml">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="L" Value="L">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 
@@ -245,13 +230,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Active" Value="1" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Inactive" Value="0">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 

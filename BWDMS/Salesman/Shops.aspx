@@ -336,11 +336,7 @@
                 AutoPostBack="true"
                 OnSelectedIndexChanged="ddlStatus_SelectedIndexChanged">
 
-                <asp:ListItem Text="All" Value="" />
-                <asp:ListItem Text="Visited" Value="Visited" />
-                <asp:ListItem Text="Pending" Value="Pending" />
-
-            </asp:DropDownList>
+                </asp:DropDownList>
 
         </div>
 

@@ -50,6 +50,11 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "OrderStatus");
+
+
                 LoadOrders();
             }
         }

@@ -328,16 +328,6 @@
                 <asp:Label ID="lblAddress" runat="server" Text="-"></asp:Label>
             </div>
 
-            <div class="sd-label">Credit Limit</div>
-            <div class="sd-value">
-                <asp:Label ID="lblCreditLimit" runat="server" Text="-"></asp:Label>
-            </div>
-
-            <div class="sd-label">Opening Balance</div>
-            <div class="sd-value">
-                <asp:Label ID="lblOpeningBalance" runat="server" Text="-"></asp:Label>
-            </div>
-
             <div class="sd-label">Last Order</div>
             <div class="sd-value">
                 <asp:Label ID="lblLastOrder" runat="server" Text="-"></asp:Label>
@@ -409,19 +399,6 @@
 
                 <div class="sd-row">
 
-                    <i class="bi bi-credit-card"></i>
-
-                    <div>
-                        <span class="sd-row-label">Credit Status</span>
-                    </div>
-                    <span class="sd-row-value">
-                        <asp:Literal ID="lblCreditStatus" runat="server" Text="<span class='text-success'><i class='bi bi-check-circle-fill me-1'></i>Within Credit Limit</span>" />
-                    </span>
-
-                </div>
-
-                <div class="sd-row">
-
                     <i class="bi bi-arrow-down-circle"></i>
 
                     <div>
@@ -437,7 +414,7 @@
 
             <div class="sd-actions">
 
-                <a class="sd-btn" href="CreateOrder.aspx">
+                <a class="sd-btn" href="CreateOrder.aspx" runat="server" id="lnkCreateOrder">
                     Create Orders
                 </a>
 

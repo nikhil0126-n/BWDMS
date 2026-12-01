@@ -152,11 +152,7 @@
                         CssClass="form-select"
                         AutoPostBack="true"
                         OnSelectedIndexChanged="ReportChanged">
-                        <asp:ListItem Text="Orders by Status" Value="orderstatus" Selected="True" />
-                        <asp:ListItem Text="Orders by Day" Value="orderday" />
-                        <asp:ListItem Text="Shops by Village" Value="shops" />
-                        <asp:ListItem Text="Stock Loaded" Value="stock" />
-                    </asp:DropDownList>
+                        </asp:DropDownList>
                 </div>
             </div>
 

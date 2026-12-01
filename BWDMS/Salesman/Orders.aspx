@@ -526,7 +526,7 @@
         }
 
         /* Responsive */
-        @media (max-width: 767px) {
+        @media (max-width: 767.98px) {
             .or-header {
                 flex-wrap: wrap;
                 gap: 12px;
@@ -797,14 +797,7 @@
                     AutoPostBack="true"
                     OnSelectedIndexChanged="FilterChanged">
 
-                    <asp:ListItem Text="All" Value="" Selected="True"></asp:ListItem>
-                    <asp:ListItem Text="Pending" Value="Pending"></asp:ListItem>
-                    <asp:ListItem Text="Confirmed" Value="Confirmed"></asp:ListItem>
-                    <asp:ListItem Text="Dispatched" Value="Dispatched"></asp:ListItem>
-                    <asp:ListItem Text="Delivered" Value="Delivered"></asp:ListItem>
-                    <asp:ListItem Text="Cancelled" Value="Cancelled"></asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
             </div>
 
         </div>

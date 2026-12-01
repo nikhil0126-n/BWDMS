@@ -97,8 +97,13 @@ namespace BWDMS.Salesman
 
             if (!IsPostBack)
             {
+
+
+                litPaymentMethods.Text = RenderPaymentMethods();
                 LoadShops();
+                ApplyPreselectedShop();
                 LoadVariants();
+                BindMatrix();
                 LoadUnits(0);
 
                 txtOrderDate.Text =
@@ -168,6 +173,204 @@ namespace BWDMS.Salesman
                 new ListItem("Select Shop", ""));
         }
 
+
+        private string PresetShopId
+        {
+            get { return ViewState["PresetShopId"] as string ?? ""; }
+            set { ViewState["PresetShopId"] = value; }
+        }
+
+        private void ApplyPreselectedShop()
+        {
+            int shopId;
+            if (!int.TryParse(Request.QueryString["id"], out shopId) ||
+                shopId <= 0)
+            {
+                return;
+            }
+
+            ListItem item = ddlShop.Items.FindByValue(shopId.ToString());
+            if (item == null)
+            {
+                return;
+            }
+
+            ddlShop.SelectedValue = shopId.ToString();
+            PresetShopId = shopId.ToString();
+            ddlShop.Enabled = false;
+            rfvShop.Enabled = false;
+
+            foreach (ListItem prompt in ddlShop.Items)
+            {
+                if (prompt.Value == "")
+                {
+                    prompt.Text = ddlShop.SelectedItem.Text;
+                }
+            }
+        }
+
+        private void BindMatrix()
+        {
+            string query = @"
+                SELECT
+                    v.ProductVariantId,
+                    Label = p.ProductName + ' - ' + v.VariantName,
+                    AvailableText = CASE
+                        WHEN ISNULL(vs.AvailablePackets, 0) <= 0 THEN '0'
+                        ELSE CONVERT(NVARCHAR(20), vs.AvailablePackets)
+                    END
+                FROM ProductVariants v
+                INNER JOIN Products p ON p.ProductId = v.ProductId
+                OUTER APPLY (
+                    SELECT AvailablePackets = SUM(
+                        ISNULL(LoadedPackets, 0)
+                        - ISNULL(SoldPackets, 0)
+                        - ISNULL(ReturnedPackets, 0)
+                        - ISNULL(DamagedPackets, 0))
+                    FROM VehicleStock vs
+                    WHERE vs.ProductVariantId = v.ProductVariantId
+                      AND (vs.SalesmanId = @SalesmanId OR vs.SalesmanId IS NULL)
+                      AND vs.StockDate = CAST(GETDATE() AS DATE)
+                ) vs
+                WHERE v.IsActive = 1 AND p.IsActive = 1
+                ORDER BY p.ProductName, v.SortOrder, v.VariantName";
+
+            DataTable dt = new DataTable();
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(query, con))
+            {
+                cmd.Parameters.Add("@SalesmanId", SqlDbType.Int).Value = SalesmanId;
+                using (SqlDataAdapter da = new SqlDataAdapter(cmd)) { da.Fill(dt); }
+            }
+            rptMatrix.DataSource = dt;
+            rptMatrix.DataBind();
+        }
+
+
+        protected void btnAddAll_Click(object sender, EventArgs e)
+        {
+            foreach (RepeaterItem item in rptMatrix.Items)
+            {
+                AddMatrixRow(item);
+            }
+            BindLines();
+        }
+
+
+        private void AddMatrixRow(RepeaterItem item)
+        {
+            int variantId;
+            HiddenField hdn = (HiddenField)item.FindControl("hdnVariantId");
+            if (hdn == null || !int.TryParse(hdn.Value, out variantId) || variantId <= 0) return;
+
+            string[] cells = { "txtPkt", "txtPatti", "txtBox" };
+            string[] codes = { "PKT", "PTI", "BOX" };
+            for (int k = 0; k < cells.Length; k++)
+            {
+                TextBox box = (TextBox)item.FindControl(cells[k]);
+                int qty;
+                if (box == null || !int.TryParse(box.Text.Trim(), out qty) || qty <= 0) continue;
+
+                int unitId = 0;
+                using (SqlConnection con = DatabaseHelper.GetConnection())
+                {
+                    con.Open();
+                    using (SqlCommand cmd = new SqlCommand("SELECT UnitId FROM SellingUnits WHERE UnitCode = @Code", con))
+                    {
+                        cmd.Parameters.AddWithValue("@Code", codes[k]);
+                        object val = cmd.ExecuteScalar();
+                        if (val != null && val != DBNull.Value) unitId = Convert.ToInt32(val);
+                    }
+                }
+                if (unitId <= 0) continue;
+
+                int packetsPerUnit;
+                decimal masterPrice;
+                if (!GetVariantUnitInfo(variantId, unitId, out packetsPerUnit, out masterPrice)) continue;
+                AddLine(variantId, unitId, qty, masterPrice);
+            }
+        }
+
+        protected void rptMatrix_ItemCommand(object source, RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "AddRow") return;
+
+            int variantId;
+            if (!int.TryParse(e.CommandArgument.ToString(), out variantId) || variantId <= 0) return;
+
+            string[] cells = { "txtPkt", "txtPatti", "txtBox" };
+            string[] codes = { "PKT", "PTI", "BOX" };
+
+            for (int i = 0; i < cells.Length; i++)
+            {
+                TextBox box = (TextBox)e.Item.FindControl(cells[i]);
+                int qty;
+                if (box == null || !int.TryParse(box.Text.Trim(), out qty) || qty <= 0) continue;
+
+                int unitId = 0;
+                using (SqlConnection con = DatabaseHelper.GetConnection())
+                {
+                    con.Open();
+                    using (SqlCommand cmd = new SqlCommand("SELECT UnitId FROM SellingUnits WHERE UnitCode = @Code", con))
+                    {
+                        cmd.Parameters.AddWithValue("@Code", codes[i]);
+                        object val = cmd.ExecuteScalar();
+                        if (val != null && val != DBNull.Value) unitId = Convert.ToInt32(val);
+                    }
+                }
+                if (unitId <= 0) continue;
+
+                int packetsPerUnit;
+                decimal masterPrice;
+                if (!GetVariantUnitInfo(variantId, unitId, out packetsPerUnit, out masterPrice)) continue;
+
+                AddLine(variantId, unitId, qty, masterPrice);
+            }
+
+            BindLines();
+        }
+
+
+        private void AddLine(int variantId, int unitId, int qty, decimal price)
+        {
+            int packetsPerUnit;
+            decimal masterPrice;
+            if (!GetVariantUnitInfo(variantId, unitId, out packetsPerUnit, out masterPrice) || packetsPerUnit <= 0) return;
+
+            DataTable dt = Lines;
+            DataRow existing = null;
+            foreach (DataRow row in dt.Rows)
+            {
+                if (Convert.ToInt32(row["ProductVariantId"]) == variantId &&
+                    Convert.ToInt32(row["UnitId"]) == unitId)
+                { existing = row; break; }
+            }
+
+            if (existing != null)
+            {
+                int newQty = Convert.ToInt32(existing["Quantity"]) + qty;
+                existing["Quantity"] = newQty;
+                existing["QuantityPackets"] = newQty * packetsPerUnit;
+                existing["UnitPrice"] = price;
+                existing["LineTotal"] = Convert.ToInt32(existing["QuantityPackets"]) * price;
+            }
+            else
+            {
+                DataRow row = dt.NewRow();
+                row["Index"] = dt.Rows.Count;
+                row["ProductVariantId"] = variantId;
+                row["ProductName"] = LookupText(@"SELECT p.ProductName FROM ProductVariants v INNER JOIN Products p ON p.ProductId=v.ProductId WHERE v.ProductVariantId=@Id", variantId);
+                row["VariantName"] = LookupText(@"SELECT VariantName FROM ProductVariants WHERE ProductVariantId=@Id", variantId);
+                row["UnitId"] = unitId;
+                row["UnitCode"] = LookupText(@"SELECT UnitCode FROM SellingUnits WHERE UnitId=@Id", unitId);
+                row["Quantity"] = qty;
+                row["QuantityPackets"] = qty * packetsPerUnit;
+                row["UnitPrice"] = price;
+                row["LineTotal"] = qty * packetsPerUnit * price;
+                dt.Rows.Add(row);
+            }
+            Lines = dt;
+        }
 
         private void LoadVariants()
         {
@@ -342,12 +545,28 @@ namespace BWDMS.Salesman
                 }
             }
 
-            if (dt.Rows.Count == 0)
+                        if (dt.Rows.Count == 0)
             {
-                return false;
-            }
+                string code = LookupText(
+                    "SELECT UnitCode FROM SellingUnits WHERE UnitId = @Id",
+                    unitId);
+                if (code == "PKT") packetsPerUnit = 1;
+                else if (code == "PTI") packetsPerUnit = 20;
+                else if (code == "BOX") packetsPerUnit = 200;
+                else return false;
 
-            packetsPerUnit = Convert.ToInt32(
+                price = LookupDecimal(
+                    @"SELECT TOP 1 pp.ShopSellingPrice
+                      FROM ProductPrices pp
+                      INNER JOIN ProductUnitOptions po
+                          ON po.ProductOptionId = pp.ProductOptionId
+                      WHERE po.ProductVariantId = @Id
+                        AND pp.EffectiveFrom <= @PriceDate
+                      ORDER BY pp.EffectiveFrom DESC",
+                    variantId);
+                return packetsPerUnit > 0;
+            }
+packetsPerUnit = Convert.ToInt32(
                 dt.Rows[0]["PacketsPerUnit"]);
 
             price = Convert.ToDecimal(
@@ -492,7 +711,7 @@ namespace BWDMS.Salesman
                 existing["QuantityPackets"] =
                     newQty * packetsPerUnit;
                 existing["UnitPrice"] = price;
-                existing["LineTotal"] = newQty * price;
+                existing["LineTotal"] = Convert.ToInt32(existing["QuantityPackets"]) * price;
             }
             else
             {
@@ -522,7 +741,7 @@ namespace BWDMS.Salesman
                 row["QuantityPackets"] =
                     qty * packetsPerUnit;
                 row["UnitPrice"] = price;
-                row["LineTotal"] = qty * price;
+                row["LineTotal"] = qty * packetsPerUnit * price;
 
                 dt.Rows.Add(row);
             }
@@ -594,7 +813,7 @@ namespace BWDMS.Salesman
             line["QuantityPackets"] =
                 quantity * packetsPerUnit;
             line["LineTotal"] =
-                quantity *
+                Convert.ToInt32(line["QuantityPackets"]) *
                 Convert.ToDecimal(line["UnitPrice"]);
 
             Lines = dt;
@@ -655,6 +874,23 @@ namespace BWDMS.Salesman
         }
 
 
+        private decimal LookupDecimal(string query, int id)
+        {
+            using (SqlConnection con = DatabaseHelper.GetConnection())
+            {
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    cmd.Parameters.Add("@Id", SqlDbType.Int).Value = id;
+                    cmd.Parameters.Add("@PriceDate", SqlDbType.Date).Value = OrderDateForPricing();
+                    con.Open();
+                    object value = cmd.ExecuteScalar();
+                    return value == null || value == DBNull.Value
+                        ? 0m
+                        : Convert.ToDecimal(value);
+                }
+            }
+        }
+
         private string LookupText(
             string query,
             int id)
@@ -692,6 +928,33 @@ namespace BWDMS.Salesman
         // again here - it was reduced once, at load time.
         // ============================================================
 
+        private string RenderPaymentMethods()
+        {
+            System.Text.StringBuilder html =
+                new System.Text.StringBuilder();
+
+            bool first = true;
+
+            foreach (BWDMS.Data.LookupHelper.LookupItem item in
+                BWDMS.Data.LookupHelper.Items("PaymentMode"))
+            {
+                html.Append("<label class=\"co-pay-opt\">");
+                html.Append("<input type=\"radio\" name=\"coPaymentMethod\" value=\"");
+                html.Append(Server.HtmlEncode(item.Code));
+                html.Append("\"");
+                if (first)
+                {
+                    html.Append(" checked=\"checked\"");
+                }
+                html.Append(" />");
+                html.Append(Server.HtmlEncode(item.Label));
+                html.Append("</label>");
+                first = false;
+            }
+
+            return html.ToString();
+        }
+
         protected void btnSave_Click(object sender, EventArgs e)
         {
             Page.Validate("Order");
@@ -718,6 +981,11 @@ namespace BWDMS.Salesman
 
             int shopId = 0;
             int.TryParse(ddlShop.SelectedValue, out shopId);
+
+            if (shopId <= 0)
+            {
+                int.TryParse(PresetShopId, out shopId);
+            }
 
             if (shopId <= 0)
             {
@@ -829,13 +1097,40 @@ namespace BWDMS.Salesman
                                     "That shop is not on your routes.");
                             }
 
+                            if (scheduleId > 0 &&
+                                IsRouteDayClosed(
+                                    con, tx, scheduleId, orderDate))
+                            {
+                                throw new InvalidOperationException(
+                                    "This route's day for " +
+                                    orderDate.ToString("yyyy-MM-dd") +
+                                    " is already closed. No new bills " +
+                                    "can be made.");
+                            }
+
                             string orderNumber =
                                 NextOrderNumber(
                                     con,
                                     tx,
                                     dealerId);
 
-                            int orderId;
+                            string routeType = LookupText(
+                @"SELECT ISNULL(r.RouteType, N'')
+                  FROM RouteSchedules rs
+                  INNER JOIN Routes r ON r.RouteId = rs.RouteId
+                  WHERE rs.RouteScheduleId = @Id",
+                scheduleId);
+
+            bool readyStock =
+                routeType.IndexOf("Ready",
+                    StringComparison.OrdinalIgnoreCase) >= 0;
+
+            string orderStatus =
+                readyStock ? "Delivered" : "Pending";
+            string orderType =
+                readyStock ? "Ready Stock" : "Order Taking";
+
+            int orderId;
 
                             string insert = @"
                                 INSERT INTO Orders
@@ -867,7 +1162,7 @@ namespace BWDMS.Salesman
                                     @DeliveryDate,
                                     @RouteScheduleId,
                                     @SalesmanId,
-                                    'Pending',
+                                    @OrderStatus,
                                     'Beat',
                                     @SubTotal,
                                     @Discount,
@@ -899,7 +1194,7 @@ namespace BWDMS.Salesman
                                 cmd.Parameters.Add(
                                     "@OrderType",
                                     SqlDbType.NVarChar,
-                                    60).Value = "Order Taking";
+                                    60).Value = orderType;
 
                                 cmd.Parameters.Add(
                                     "@OrderDate",
@@ -919,6 +1214,11 @@ namespace BWDMS.Salesman
                                     scheduleId > 0
                                         ? (object)scheduleId
                                         : DBNull.Value;
+
+                                cmd.Parameters.Add(
+                                    "@OrderStatus",
+                                    SqlDbType.NVarChar,
+                                    60).Value = orderStatus;
 
                                 cmd.Parameters.Add(
                                     "@SalesmanId",
@@ -1043,14 +1343,17 @@ namespace BWDMS.Salesman
                             // end-of-day count is checked against.
                             // ----------------------------
 
-                            IssueFromVehicle(
-                                con,
-                                tx,
-                                dealerId,
-                                scheduleId,
-                                orderDate,
-                                orderNumber,
-                                lines);
+                            if (readyStock)
+                            {
+                                IssueFromVehicle(
+                                    con,
+                                    tx,
+                                    dealerId,
+                                    scheduleId,
+                                    orderDate,
+                                    orderNumber,
+                                    lines);
+                            }
 
                             tx.Commit();
                         }
@@ -1091,7 +1394,21 @@ namespace BWDMS.Salesman
             string query = @"
                 SELECT
                     s.DealerId,
-                    ISNULL(s.RouteScheduleId, 0)
+                    ISNULL(
+                        s.RouteScheduleId,
+                        (
+                            SELECT TOP 1 rs2.RouteScheduleId
+                            FROM RouteSchedules rs2
+                            WHERE rs2.RouteId = s.RouteId
+                              AND rs2.SalesmanId = @SalesmanId
+                              AND rs2.IsActive = 1
+                            ORDER BY
+                                CASE WHEN rs2.DayOfWeek =
+                                          DATENAME(WEEKDAY, GETDATE())
+                                     THEN 0 ELSE 1 END,
+                                rs2.RouteScheduleId
+                        )
+                    ) AS ScheduleId
                 FROM Shops s
                 WHERE s.ShopId = @ShopId
                   AND s.IsActive = 1
@@ -1255,12 +1572,29 @@ namespace BWDMS.Salesman
             string orderNumber,
             DataTable lines)
         {
-            // The route owns the vehicle; a schedule without one cannot
-            // carry stock, so there is nothing to issue from.
+            // Prefer the vehicle on the schedule; if the dealer loaded stock
+            // under a different vehicle, use the one that actually holds
+            // today's stock for this schedule.
             string vehicleQuery = @"
-                SELECT ISNULL(VehicleId, 0)
-                FROM RouteSchedules
-                WHERE RouteScheduleId = @RouteScheduleId";
+                SELECT ISNULL(
+                    (
+                        SELECT TOP 1 VehicleId
+                        FROM RouteSchedules
+                        WHERE RouteScheduleId = @RouteScheduleId
+                          AND ISNULL(VehicleId, 0) > 0
+                    ),
+                    ISNULL(
+                        (
+                            SELECT TOP 1 VehicleId
+                            FROM VehicleStock
+                            WHERE DealerId = @DealerId
+                              AND RouteScheduleId = @RouteScheduleId
+                              AND StockDate = @StockDate
+                              AND ISNULL(VehicleId, 0) > 0
+                        ),
+                        0
+                    )
+                )";
 
             int vehicleId = 0;
 
@@ -1270,6 +1604,14 @@ namespace BWDMS.Salesman
                 cmd.Parameters.Add(
                     "@RouteScheduleId",
                     SqlDbType.Int).Value = scheduleId;
+
+                cmd.Parameters.Add(
+                    "@DealerId",
+                    SqlDbType.Int).Value = dealerId;
+
+                cmd.Parameters.Add(
+                    "@StockDate",
+                    SqlDbType.Date).Value = orderDate;
 
                 object result = cmd.ExecuteScalar();
 
@@ -1281,9 +1623,7 @@ namespace BWDMS.Salesman
 
             if (vehicleId <= 0)
             {
-                throw new InvalidOperationException(
-                    "This route has no vehicle assigned, so stock cannot " +
-                    "be issued from it. Ask the dealer to assign a vehicle.");
+                return;
             }
 
             // A counted and approved route day is finished.
@@ -1472,13 +1812,15 @@ namespace BWDMS.Salesman
         {
             string query = @"
                 SELECT CASE
-                           WHEN IsClosed = 1
-                                AND StockDate = @StockDate
+                           WHEN rs.IsClosed = 1
+                                AND rs.StockDate = @StockDate
                            THEN 1
                            ELSE 0
                        END
-                FROM RouteSchedules
-                WHERE RouteScheduleId = @RouteScheduleId";
+                FROM RouteSchedules rs
+                INNER JOIN Routes r ON r.RouteId = rs.RouteId
+                WHERE rs.RouteScheduleId = @RouteScheduleId
+                  AND ISNULL(r.RouteType, N'') <> N'Order Taking'";
 
             using (SqlCommand cmd =
                 new SqlCommand(query, con, tx))

@@ -79,6 +79,8 @@ namespace BWDMS.Salesman
                 LEFT JOIN Vehicles v
                     ON v.VehicleId = rs.VehicleId
                 WHERE rs.SalesmanId = @SalesmanId
+                  AND rs.IsActive = 1
+                  AND rs.DayOfWeek = DATENAME(WEEKDAY, GETDATE())
                 ORDER BY rs.RouteScheduleId";
 
             DataTable dt = RunQuery(query);
@@ -98,9 +100,9 @@ namespace BWDMS.Salesman
                     FROM VehicleStock vs
                     LEFT JOIN Vehicles v
                         ON v.VehicleId = vs.VehicleId
-                    WHERE vs.SalesmanId = @SalesmanId
-                    ORDER BY vs.StockDate DESC,
-                             vs.VehicleStockId DESC";
+                    WHERE (vs.SalesmanId = @SalesmanId OR vs.SalesmanId IS NULL)
+                      AND vs.StockDate = CAST(GETDATE() AS DATE)
+                    ORDER BY vs.VehicleStockId DESC";
 
                 DataTable fb = RunQuery(fallback);
 
@@ -151,7 +153,8 @@ namespace BWDMS.Salesman
                 (
                     SELECT MAX(StockDate) AS StockDate
                     FROM VehicleStock
-                    WHERE SalesmanId = @SalesmanId
+                    WHERE (SalesmanId = @SalesmanId OR SalesmanId IS NULL)
+                      AND StockDate = CAST(GETDATE() AS DATE)
                 ),
                 Stock AS
                 (
@@ -176,7 +179,7 @@ namespace BWDMS.Salesman
                     FROM VehicleStock vs
                     INNER JOIN Latest l
                         ON l.StockDate = vs.StockDate
-                    WHERE vs.SalesmanId = @SalesmanId
+                    WHERE (vs.SalesmanId = @SalesmanId OR vs.SalesmanId IS NULL)
                     GROUP BY vs.ProductVariantId
                 )
                 SELECT

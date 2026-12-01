@@ -10,13 +10,10 @@
     ContentPlaceHolderID="TitleContent"
     runat="server">
 
-    <asp:Label
-        ID="lblPageTitle"
-        runat="server"
-        Text="Add Category">
+    <asp:Label ID="lblPageTitle" runat="server" Text="Add Category">
     </asp:Label>
 
-</asp:Content>
+    </asp:Content>
 
 
 <asp:Content ID="Content2"
@@ -162,8 +159,6 @@
                 <label class="form-label fw-semibold">
                     Description
                 </label>
-
-
                 <asp:TextBox
                     ID="txtDescription"
                     runat="server"
@@ -189,13 +184,7 @@
                     runat="server"
                     CssClass="form-select">
 
-                    <asp:ListItem Text="Active" Value="1" Selected="True">
-                    </asp:ListItem>
-
-                    <asp:ListItem Text="Inactive" Value="0">
-                    </asp:ListItem>
-
-                </asp:DropDownList>
+                    </asp:DropDownList>
 
             </div>
 

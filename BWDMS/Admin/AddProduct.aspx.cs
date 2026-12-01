@@ -75,6 +75,11 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlStatus, "ActiveStatus");
+
+
                 LoadCategoryDropdown();
 
                 // DISABLED - the inventory PDF import card is

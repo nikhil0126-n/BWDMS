@@ -62,6 +62,9 @@ namespace BWDMS.Admin
 
             if (!IsPostBack)
             {
+
+
+                LookupHelper.Bind(ddlReport, "AdminReportType");
                 // The range opens on the last 30 days so the panel
                 // has something to show on a first visit.
                 txtFromDate.Text =
