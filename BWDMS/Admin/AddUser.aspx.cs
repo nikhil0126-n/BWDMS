@@ -6,6 +6,9 @@ using BWDMS.Data;
 
 namespace BWDMS.Admin
 {
+    /// <summary>
+    /// Code-behind for the AddUser screen (Admin area).
+    /// </summary>
     public partial class AddUser : System.Web.UI.Page
     {
         // ============================================================
