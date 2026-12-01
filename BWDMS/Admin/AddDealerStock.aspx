@@ -9,6 +9,7 @@
   <asp:Label ID="lblMessage" runat="server" Visible="false" CssClass="alert d-block"></asp:Label>
   <div class="card shadow-sm">
     <div class="card-body">
+      <div class="table-responsive">
       <table class="table table-sm align-middle">
         <thead>
           <tr>
@@ -32,6 +33,7 @@
           </asp:Repeater>
         </tbody>
       </table>
+      </div>
       <div class="mt-3">
         <asp:Button ID="btnSave" runat="server" Text="Add Stock" CssClass="btn btn-primary" OnClick="btnSave_Click" />
       </div>
