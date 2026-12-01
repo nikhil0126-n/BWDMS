@@ -516,7 +516,7 @@
             color: #fff;
         }
 
-        @media (max-width: 767px) {
+        @media (max-width: 767.98px) {
             .co-top {
                 flex-wrap: wrap;
                 gap: .6rem;
