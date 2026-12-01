@@ -5,6 +5,9 @@ using BWDMS.Data;
 
 namespace BWDMS.Admin
 {
+    /// <summary>
+    /// Code-behind for the Categories screen (Admin area).
+    /// </summary>
     public partial class Categories : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
