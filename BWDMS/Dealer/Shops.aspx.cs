@@ -77,12 +77,21 @@ namespace BWDMS.Dealer
 
         private void LoadVillageFilter()
         {
+            // Villages are global master data; they are scoped to a dealer
+            // through the villages attached to that dealer's active routes.
+
             string query = @"
-                SELECT VillageId, VillageName
-                FROM Villages
-                WHERE IsActive = 1
-                  AND DealerId = @DealerId
-                ORDER BY VillageName";
+                SELECT DISTINCT v.VillageId, v.VillageName
+                FROM Villages v
+                INNER JOIN RouteVillages rv
+                        ON rv.VillageId = v.VillageId
+                       AND rv.IsActive = 1
+                INNER JOIN Routes r
+                        ON r.RouteId = rv.RouteId
+                       AND r.IsActive = 1
+                       AND r.DealerId = @DealerId
+                WHERE v.IsActive = 1
+                ORDER BY v.VillageName";
 
             using (SqlConnection con =
                 DatabaseHelper.GetConnection())
