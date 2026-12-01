@@ -17,8 +17,6 @@ namespace BWDMS.Admin
     {
         // 0 = add mode, > 0 = edit mode.
         private int EditId { get; set; }
-
-
         protected void Page_Load(object sender, EventArgs e)
         {
             // Prevent caching
@@ -62,7 +60,6 @@ namespace BWDMS.Admin
 
                 return;
             }
-
 
             int editId;
 
