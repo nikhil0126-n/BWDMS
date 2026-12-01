@@ -2,7 +2,6 @@ using System;
 using System.Data;
 using System.Data.SqlClient;
 using BWDMS.Data;
-
 namespace BWDMS.Admin
 {
     public partial class AddCategory : System.Web.UI.Page
